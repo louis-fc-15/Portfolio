@@ -265,10 +265,31 @@ body.edit.gmobon #mobhint{display:block}
   #settings .row{flex-wrap:wrap;gap:6px 16px}
   #settings .row input[type=range]{width:100%}
 }
+/* ---------- suppression en masse + zoom de mise en page ---------- */
+.btn:disabled{opacity:.4;cursor:default}
+.btn.danger{margin-left:auto}
+.btn.danger:not(:disabled):hover{border-color:#e5484d;color:#e5484d}
+#zoomgrp input{width:130px;accent-color:var(--acc)}
+#zoomgrp .btn{padding:4px 10px}
+#zv{min-width:62px;text-align:center}
+body.zoomed #grid{transform:scale(var(--z));transform-origin:0 0;width:calc(100%/var(--z))}
+body.zoomed #grid.rows,body.zoomed #grid.grid{width:calc(100%/var(--z) + var(--gap));margin-bottom:calc(var(--gap)/-2 - var(--zh,0px))}
+body.zoomed #grid.cols{margin-bottom:calc(0px - var(--zh,0px))}
+body.zoomed .ph:not(.txt) .ctl{display:none!important}
+body.zoomed .txt .ctl{transform:scale(calc(1/var(--z)));transform-origin:0 100%}
+body.zoomed .rz{width:calc(24px/var(--z));height:calc(24px/var(--z))}
+/* ---------- diaporama : flèches toujours visibles, mode manuel ---------- */
+.show .sa{opacity:.9;width:44px;height:44px;font-size:28px}
+.show .sa:hover{opacity:1}
+.th{height:64px}
+.th.now{outline:3px solid var(--acc);outline-offset:-3px}
+.th:not(.now) img{opacity:.7}
+.th:hover img{opacity:1}
+.show .strip{z-index:5}
 </style>
 </head>
 <body class="" data-theme="nuit" data-fx="rise">
-<div id="prog" style="transform: scaleX(0.100475);"></div>
+<div id="prog" style="transform: scaleX(0);"></div>
 <div id="app">
 
 <nav id="toc" aria-label="Sommaire"></nav>
@@ -297,6 +318,14 @@ body.edit.gmobon #mobhint{display:block}
         <option value="x">Aucun défilant</option>
       </select>
     </div>
+    <div class="grp edit-only" id="zoomgrp">
+      <label for="zoom">Zoom de la page</label>
+      <button class="btn" id="zout" title="Dézoomer">−</button>
+      <input id="zoom" type="range" min="25" max="100" step="5" value="100" title="Dézoome pour voir toute la page et la mettre en forme">
+      <button class="btn" id="zin" title="Zoomer">+</button>
+      <button class="btn" id="zv" title="Revenir à 100 %">100 %</button>
+    </div>
+    <button class="btn danger edit-only" id="delall" title="Supprime toutes les photos et vidéos de cette page">Supprimer toutes les photos (6)</button>
   </div>
 
   <div id="cards" hidden=""></div>
@@ -305,7 +334,7 @@ body.edit.gmobon #mobhint{display:block}
   <main>
     <div id="drop">Glisse tes photos, fichiers RAW (.CR2) ou vidéos (.mp4, .mov) ici, ou clique pour les choisir</div>
     <p id="mobhint">Sur téléphone, la « Grille libre » montre les cases les unes après les autres, dans l'ordre de lecture, et masque les espaces vides. Pour placer ou redimensionner les cases, passe sur l'ordinateur.</p>
-    <div id="grid" class="grid" style="--cs: 24.479166666666668px; --cell: 24.479166666666668px; --rows: 69;"></div>
+    <div id="grid" class="grid" style="--cs: 24.479166666666668px; --cell: 24.479166666666668px; --rows: 26;"></div>
     <p id="empty" hidden="" class=""></p>
   </main>
 </div>
@@ -353,9 +382,9 @@ body.edit.gmobon #mobhint{display:block}
 
 <input type="file" id="projfile" hidden="">
 <input type="file" id="file" accept="image/*,video/*,.cr2,.cr3,.nef,.arw,.dng,.mov,.mp4" multiple="" hidden="">
-<div id="lb" class=""><button id="lbx" aria-label="Fermer">×</button><button id="lbp" aria-label="Précédente">‹</button><img alt=""><video id="lbv" controls="" playsinline=""></video><button id="lbn" aria-label="Suivante">›</button></div>
+<div id="lb" class=""><button id="lbx" aria-label="Fermer">×</button><button id="lbp" aria-label="Précédente">‹</button><img alt="" src="blob:null/f0fd0f20-32c8-4ee7-a8ae-24fae9a9acbd" style="display: block;"><video id="lbv" controls="" playsinline="" style="display: none;"></video><button id="lbn" aria-label="Suivante">›</button></div>
 
-<script>window.PF_STATIC={"settings":{"exW":2500,"exQ":85,"exTh":true,"title":"Accueil","sub":"Bonjour, Voici mon portfolio","events":[{"id":"mwub7mqjmugln","name":"Trèfles Lozérien ","sub":"Non loin de Mende, dans le courant de juin..","theme":""},{"id":"mwudukv2c7zbs","name":"Rally des bauges","sub":"Dans le massif des baugues, le 10, 11 septembre... ","theme":""},{"id":"mwudv5gopyoq2","name":"Tour de France 2026","sub":"Le tour."},{"id":"mx0vn5i1d3g16","name":"haltérophilie","sub":" Criterium national d'haltérophilie de Vaulx-en-Velin  "},{"id":"mwy0xnzvl5a35","name":"Galerie ","sub":"En vrac, sans thème","auto":"all"}],"layout":"grid","cols":3,"gap":17,"row":223,"dark":true,"edit":false,"filter":"","titleFont":"times","bodyFont":"times","gi":5,"anim":true,"fx":"rise","theme":"nuit","gv":2,"mqInit":true,"vracInit":true,"galMerged":true},"items":[{"id":"mwy0xnzusrb9u","type":"marq","ev":"home","order":0,"mh":200,"msp":25,"gx":0,"gy":0,"fp":"mwy0xnzusrb9u|mwy0xnzusrb9u"},{"id":"mwwjxhvxa5usi","ev":"mwudukv2c7zbs","order":24,"ratio":"","tag":"","name":"cv-6.jpg","type":"image","nat":1.7777777777777777,"gx":1,"gy":1,"span":15,"fp":"cv-6.jpg|2181401","th":"media/th/mwwjxhvxa5usi.jpg","src":"media/mwwjxhvxa5usi.jpg"},{"id":"mwwjz17g3i1x3","ev":"mwudukv2c7zbs","order":25,"ratio":"","tag":"","name":"cv.jpg","type":"image","nat":1.7777777777777777,"gx":16,"gy":1,"span":31,"fp":"cv.jpg|1272846","th":"media/th/mwwjz17g3i1x3.jpg","src":"media/mwwjz17g3i1x3.jpg"},{"id":"mwwk0m2q2qpql","ev":"mwudukv2c7zbs","order":26,"ratio":"","tag":"","name":"cv-7.jpg","type":"image","nat":1.7777777777777777,"gx":1,"gy":10,"span":15,"fp":"cv-7.jpg|1880874","th":"media/th/mwwk0m2q2qpql.jpg","src":"media/mwwk0m2q2qpql.jpg"},{"id":"mwwk1aks8oz4p","ev":"mwudukv2c7zbs","order":27,"ratio":"","tag":"","name":"cv-5.jpg","type":"image","nat":1.7777777777777777,"gx":1,"gy":20,"span":31,"fp":"cv-5.jpg|1304868","th":"media/th/mwwk1aks8oz4p.jpg","src":"media/mwwk1aks8oz4p.jpg"},{"id":"mwwk1epsnm66t","ev":"mwudukv2c7zbs","order":28,"ratio":"","tag":"","name":"cv-9.jpg","type":"image","nat":1.7777777777777777,"gx":32,"gy":20,"span":15,"fp":"cv-9.jpg|2525535","th":"media/th/mwwk1epsnm66t.jpg","src":"media/mwwk1epsnm66t.jpg"},{"id":"mwwk20do22j5h","ev":"mwudukv2c7zbs","order":29,"ratio":"","tag":"","name":"cv-4.jpg","type":"image","nat":1.7777777777777777,"gx":32,"gy":29,"span":15,"fp":"cv-4.jpg|1913307","th":"media/th/mwwk20do22j5h.jpg","src":"media/mwwk20do22j5h.jpg"},{"id":"mwwk6u8rhfzzx","ev":"mwudukv2c7zbs","order":30,"ratio":"","tag":"","name":"cv-8.jpg","type":"image","nat":1.7777777777777777,"gx":16,"gy":39,"span":31,"fp":"cv-8.jpg|1097668","th":"media/th/mwwk6u8rhfzzx.jpg","src":"media/mwwk6u8rhfzzx.jpg"},{"id":"mwwk7395acwys","ev":"mwudukv2c7zbs","order":31,"ratio":"","tag":"","name":"cv-3.jpg","type":"image","nat":1.7777777777777777,"gx":0,"gy":48,"span":15,"fp":"cv-3.jpg|1173579","th":"media/th/mwwk7395acwys.jpg","src":"media/mwwk7395acwys.jpg"},{"id":"mwwk78fvonoao","ev":"mwudukv2c7zbs","order":32,"ratio":"","tag":"","name":"cv-2.jpg","type":"image","nat":1.7777777777777777,"gx":0,"gy":39,"span":15,"fp":"cv-2.jpg|1235556","th":"media/th/mwwk78fvonoao.jpg","src":"media/mwwk78fvonoao.jpg"},{"id":"mwxh0gfjhhyol","ev":"mwub7mqjmugln","order":36,"ratio":"","tag":"","name":"cv-27.jpg","type":"image","nat":1.5003663003663004,"gx":20,"gy":31,"span":28,"fp":"cv-27.jpg|3807281","th":"media/th/mwxh0gfjhhyol.jpg","src":"media/mwxh0gfjhhyol.jpg"},{"id":"mwxh0p9k9058d","ev":"mwub7mqjmugln","order":37,"ratio":"9/16","tag":"","name":"cv-22.jpg","type":"image","nat":0.66650390625,"gx":0,"gy":31,"span":20,"fp":"cv-22.jpg|1869911","th":"media/th/mwxh0p9k9058d.jpg","src":"media/mwxh0p9k9058d.jpg"},{"id":"mwxh218yfnku7","ev":"mwub7mqjmugln","order":38,"ratio":"16/9","tag":"","name":"cv-20.jpg","type":"image","nat":1.5003663003663004,"gx":20,"gy":50,"span":28,"fp":"cv-20.jpg|2256707","th":"media/th/mwxh218yfnku7.jpg","src":"media/mwxh218yfnku7.jpg"},{"id":"mwxh7d68jdn2y","ev":"mwub7mqjmugln","order":39,"ratio":"","tag":"","name":"cv-33.jpg","type":"image","nat":0.66650390625,"gx":28,"gy":0,"span":20,"fp":"cv-33.jpg|2252241","th":"media/th/mwxh7d68jdn2y.jpg","src":"media/mwxh7d68jdn2y.jpg"},{"id":"mwxhbc8yi7jpz","ev":"mwub7mqjmugln","order":41,"ratio":"","tag":"","name":"cv-19.jpg","type":"image","nat":1.5003663003663004,"gx":14,"gy":0,"span":14,"fp":"cv-19.jpg|2241870","th":"media/th/mwxhbc8yi7jpz.jpg","src":"media/mwxhbc8yi7jpz.jpg"},{"id":"mwxhc0mmbr8n9","ev":"mwub7mqjmugln","order":42,"ratio":"","tag":"","name":"cv-36.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":11,"span":28,"fp":"cv-36.jpg|1561156","th":"media/th/mwxhc0mmbr8n9.jpg","src":"media/mwxhc0mmbr8n9.jpg"},{"id":"mwxhg68yo07g4","ev":"mwub7mqjmugln","order":43,"ratio":"","tag":"","name":"cv-21.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":0,"span":14,"fp":"cv-21.jpg|3162409","th":"media/th/mwxhg68yo07g4.jpg","src":"media/mwxhg68yo07g4.jpg"},{"id":"mwxhmkxsbc838","ev":"mwub7mqjmugln","order":44,"ratio":"","tag":"","name":"cv-23.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":67,"fp":"cv-23.jpg|1810180","th":"media/th/mwxhmkxsbc838.jpg","src":"media/mwxhmkxsbc838.jpg"},{"id":"mwxhmkzubbqs2","ev":"mwub7mqjmugln","order":45,"ratio":"","tag":"","name":"cv-29.jpg","type":"image","nat":1.5003663003663004,"gx":16,"gy":67,"fp":"cv-29.jpg|2312962","th":"media/th/mwxhmkzubbqs2.jpg","src":"media/mwxhmkzubbqs2.jpg"},{"id":"mwxhml14zeb6j","ev":"mwub7mqjmugln","order":46,"ratio":"","tag":"","name":"cv-30.jpg","type":"image","nat":1.5003663003663004,"gx":32,"gy":67,"fp":"cv-30.jpg|1838338","th":"media/th/mwxhml14zeb6j.jpg","src":"media/mwxhml14zeb6j.jpg"},{"id":"mwxhn99sxv50m","ev":"mwub7mqjmugln","order":47,"ratio":"","tag":"","name":"team_2.JPG","type":"image","nat":1.5,"gx":0,"gy":78,"span":32,"fp":"team_2.JPG|5146719","th":"media/th/mwxhn99sxv50m.jpg","src":"media/mwxhn99sxv50m.jpg"},{"id":"mwxhnket814kp","ev":"mwub7mqjmugln","order":48,"ratio":"","tag":"","name":"cv-32.jpg","type":"image","nat":1.5003663003663004,"gx":32,"gy":78,"fp":"cv-32.jpg|3239117","th":"media/th/mwxhnket814kp.jpg","src":"media/mwxhnket814kp.jpg"},{"id":"mwxhohlxg6xui","ev":"mwub7mqjmugln","order":49,"ratio":"","tag":"","name":"cv-26.jpg","type":"image","nat":1.5003663003663004,"gx":32,"gy":89,"fp":"cv-26.jpg|2363979","th":"media/th/mwxhohlxg6xui.jpg","src":"media/mwxhohlxg6xui.jpg"},{"id":"mwxhpbr3w4l75","ev":"mwub7mqjmugln","order":50,"ratio":"","tag":"","name":"IMG_RESTE_(1278).JPG","type":"image","nat":1.5,"gx":16,"gy":100,"span":32,"fp":"IMG_RESTE_(1278).JPG|1861795","th":"media/th/mwxhpbr3w4l75.jpg","src":"media/mwxhpbr3w4l75.jpg"},{"id":"mwxhr3veuhjkh","ev":"mwub7mqjmugln","order":52,"ratio":"","tag":"","name":"cv-24.jpg","type":"image","nat":1.4991150442477876,"gx":0,"gy":100,"fp":"cv-24.jpg|417750","th":"media/th/mwxhr3veuhjkh.jpg","src":"media/mwxhr3veuhjkh.jpg"},{"id":"mwxhs6wc0sapd","ev":"mwub7mqjmugln","order":53,"ratio":"","tag":"","name":"cv-26.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":122,"span":48,"fp":"cv-26.jpg|2363979","th":"media/th/mwxhs6wc0sapd.jpg","src":"media/mwxhs6wc0sapd.jpg"},{"id":"mwxhsm6lmfdfc","ev":"mwub7mqjmugln","order":54,"ratio":"","tag":"","name":"cv-34.jpg","type":"image","nat":1.6058673469387754,"gx":0,"gy":111,"fp":"cv-34.jpg|236119","th":"media/th/mwxhsm6lmfdfc.jpg","src":"media/mwxhsm6lmfdfc.jpg"},{"id":"mwxhstuckai4o","ev":"mwub7mqjmugln","order":55,"ratio":"","tag":"","name":"cv-18.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":172,"fp":"cv-18.jpg|2727939","span":48,"th":"media/th/mwxhstuckai4o.jpg","src":"media/mwxhstuckai4o.jpg"},{"id":"mwxhusrq5qv1p","ev":"mwub7mqjmugln","order":56,"ratio":"","tag":"","name":"cv-35.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":155,"span":24,"fp":"cv-35.jpg|2472420","th":"media/th/mwxhusrq5qv1p.jpg","src":"media/mwxhusrq5qv1p.jpg"},{"id":"mwxhusuitdvhn","ev":"mwub7mqjmugln","order":57,"ratio":"","tag":"","name":"cv-37.jpg","type":"image","nat":1.5003663003663004,"gx":24,"gy":155,"span":24,"fp":"cv-37.jpg|3040922","th":"media/th/mwxhusuitdvhn.jpg","src":"media/mwxhusuitdvhn.jpg"},{"id":"mwy02qigshctr","ev":"mwudv5gopyoq2","order":59,"ratio":"","tag":"","name":"cv-6.jpg","type":"image","nat":0.66650390625,"gx":0,"gy":0,"span":23,"fp":"cv-6.jpg|1808839","th":"media/th/mwy02qigshctr.jpg","src":"media/mwy02qigshctr.jpg"},{"id":"mwy02qmkxj11a","ev":"mwudv5gopyoq2","order":62,"ratio":"","tag":"","name":"cv-2.jpg","type":"image","nat":0.66650390625,"gx":25,"gy":35,"span":23,"fp":"cv-2.jpg|1205185","th":"media/th/mwy02qmkxj11a.jpg","src":"media/mwy02qmkxj11a.jpg"},{"id":"mwy02qnpr646d","ev":"mwudv5gopyoq2","order":63,"ratio":"","tag":"","name":"cv-5.jpg","type":"image","nat":1.499267935578331,"gx":23,"gy":18,"span":25,"fp":"cv-5.jpg|2518112","th":"media/th/mwy02qnpr646d.jpg","src":"media/mwy02qnpr646d.jpg"},{"id":"mwy02qq6hl4fs","ev":"mwudv5gopyoq2","order":65,"ratio":"","tag":"","name":"cv-7.jpg","type":"image","nat":1.5003663003663004,"gx":23,"gy":0,"span":25,"fp":"cv-7.jpg|1801658","th":"media/th/mwy02qq6hl4fs.jpg","src":"media/mwy02qq6hl4fs.jpg"},{"id":"mwy02qra70u0o","ev":"mwudv5gopyoq2","order":66,"ratio":"","tag":"","name":"cv-9.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":35,"span":25,"fp":"cv-9.jpg|1095243","th":"media/th/mwy02qra70u0o.jpg","src":"media/mwy02qra70u0o.jpg"},{"id":"mwy08yy2o3mow","ev":"mwudv5gopyoq2","order":67,"ratio":"","tag":"","name":"cv.jpg","type":"image","nat":0.66650390625,"gx":0,"gy":52,"span":25,"fp":"cv.jpg|2082197","th":"media/th/mwy08yy2o3mow.jpg","src":"media/mwy08yy2o3mow.jpg"},{"id":"mwy0a0qdomtuk","ev":"mwudv5gopyoq2","order":68,"ratio":"","tag":"","name":"cv-3.jpg","type":"image","nat":0.5625,"gx":25,"gy":70,"span":23,"fp":"cv-3.jpg|1680765","th":"media/th/mwy0a0qdomtuk.jpg","src":"media/mwy0a0qdomtuk.jpg"},{"id":"mwy0a0rb9433y","ev":"mwudv5gopyoq2","order":69,"ratio":"","tag":"","name":"cv-4.jpg","type":"image","nat":0.66650390625,"gx":0,"gy":90,"span":25,"fp":"cv-4.jpg|1833830","th":"media/th/mwy0a0rb9433y.jpg","src":"media/mwy0a0rb9433y.jpg"},{"id":"mx8nta3w5l8je","ev":"mx0vn5i1d3g16","order":70,"ratio":"1/1","tag":"","name":"arbitre_coach.jpg","fp":"arbitre_coach.jpg|4117597","type":"image","nat":1,"gx":0,"gy":0,"span":18,"th":"media/th/mx8nta3w5l8je.jpg","src":"media/mx8nta3w5l8je.jpg"},{"id":"mx8ntwuxypm4n","ev":"mx0vn5i1d3g16","order":71,"ratio":"","tag":"","name":"arracher femme tete affihe.jpg","fp":"arracher femme tete affihe.jpg|2036084","type":"image","nat":1.6,"gx":16,"gy":18,"span":16,"th":"media/th/mx8ntwuxypm4n.jpg","src":"media/mx8ntwuxypm4n.jpg"},{"id":"mx8ntwvujstoj","ev":"mx0vn5i1d3g16","order":72,"ratio":"","tag":"","name":"arraher_arbresle.jpg","fp":"arraher_arbresle.jpg|2427644","type":"image","nat":0.6669921875,"gx":32,"gy":18,"th":"media/th/mx8ntwvujstoj.jpg","src":"media/mx8ntwvujstoj.jpg"},{"id":"mx8ntwwxeuupc","ev":"mx0vn5i1d3g16","order":73,"ratio":"","tag":"","name":"arraher_femme_cloe.jpg","fp":"arraher_femme_cloe.jpg|2240436","type":"image","nat":0.66650390625,"gx":16,"gy":29,"span":16,"th":"media/th/mx8ntwwxeuupc.jpg","src":"media/mx8ntwwxeuupc.jpg"},{"id":"mx8ntwxwsz7wb","ev":"mx0vn5i1d3g16","order":74,"ratio":"","tag":"","name":"arraher_femme_cops_cloe.jpg","fp":"arraher_femme_cops_cloe.jpg|3533452","type":"image","nat":0.66650390625,"gx":0,"gy":18,"th":"media/th/mx8ntwxwsz7wb.jpg","src":"media/mx8ntwxwsz7wb.jpg"},{"id":"mx8ntwz6akrmk","ev":"mx0vn5i1d3g16","order":75,"ratio":"","tag":"","name":"cloe_coach-2.jpg","fp":"cloe_coach-2.jpg|1489875","type":"image","nat":1.7777777777777777,"gx":18,"gy":0,"span":30,"th":"media/th/mx8ntwz6akrmk.jpg","src":"media/mx8ntwz6akrmk.jpg"},{"id":"mx8ntwzwijc9d","ev":"mx0vn5i1d3g16","order":76,"ratio":"","tag":"","name":"coach arberase.jpg","fp":"coach arberase.jpg|1500798","type":"image","nat":1.5003663003663004,"gx":32,"gy":42,"th":"media/th/mx8ntwzwijc9d.jpg","src":"media/mx8ntwzwijc9d.jpg"}]};</script><script>
+<script>window.PF_STATIC={"settings":{"exW":2500,"exQ":85,"exTh":true,"title":"Accueil","sub":"Bonjour, Voici mon portfolio","events":[{"id":"mwub7mqjmugln","name":"Trèfles Lozérien ","sub":"Non loin de Mende, dans le courant de juin..","theme":""},{"id":"mwudukv2c7zbs","name":"Rally des bauges","sub":"Dans le massif des baugues, le 10, 11 septembre... ","theme":""},{"id":"mwudv5gopyoq2","name":"Tour de France 2026","sub":"Le tour."},{"id":"mx0vn5i1d3g16","name":"Haltérophilie","sub":" Criterium national d'haltérophilie de Vaulx-en-Velin  "},{"id":"mwy0xnzvl5a35","name":"Galerie ","sub":"En vrac, sans thème","auto":"all"}],"layout":"grid","cols":3,"gap":17,"row":223,"dark":true,"edit":false,"filter":"","titleFont":"times","bodyFont":"times","gi":5,"anim":true,"fx":"rise","theme":"nuit","gv":2,"mqInit":true,"vracInit":true,"galMerged":true,"zoom":1},"items":[{"id":"mwwjxhvxa5usi","ev":"mwudukv2c7zbs","order":24,"ratio":"","tag":"","name":"cv-6.jpg","type":"image","nat":1.7777777777777777,"gx":1,"gy":1,"span":15,"fp":"cv-6.jpg|2181401","th":"media/th/mwwjxhvxa5usi.jpg","src":"media/mwwjxhvxa5usi.jpg"},{"id":"mwwjz17g3i1x3","ev":"mwudukv2c7zbs","order":25,"ratio":"","tag":"","name":"cv.jpg","type":"image","nat":1.7777777777777777,"gx":16,"gy":1,"span":31,"fp":"cv.jpg|1272846","th":"media/th/mwwjz17g3i1x3.jpg","src":"media/mwwjz17g3i1x3.jpg"},{"id":"mwwk0m2q2qpql","ev":"mwudukv2c7zbs","order":26,"ratio":"","tag":"","name":"cv-7.jpg","type":"image","nat":1.7777777777777777,"gx":1,"gy":10,"span":15,"fp":"cv-7.jpg|1880874","th":"media/th/mwwk0m2q2qpql.jpg","src":"media/mwwk0m2q2qpql.jpg"},{"id":"mwwk1aks8oz4p","ev":"mwudukv2c7zbs","order":27,"ratio":"","tag":"","name":"cv-5.jpg","type":"image","nat":1.7777777777777777,"gx":1,"gy":20,"span":31,"fp":"cv-5.jpg|1304868","th":"media/th/mwwk1aks8oz4p.jpg","src":"media/mwwk1aks8oz4p.jpg"},{"id":"mwwk1epsnm66t","ev":"mwudukv2c7zbs","order":28,"ratio":"","tag":"","name":"cv-9.jpg","type":"image","nat":1.7777777777777777,"gx":32,"gy":20,"span":15,"fp":"cv-9.jpg|2525535","th":"media/th/mwwk1epsnm66t.jpg","src":"media/mwwk1epsnm66t.jpg"},{"id":"mwwk20do22j5h","ev":"mwudukv2c7zbs","order":29,"ratio":"","tag":"","name":"cv-4.jpg","type":"image","nat":1.7777777777777777,"gx":32,"gy":29,"span":15,"fp":"cv-4.jpg|1913307","th":"media/th/mwwk20do22j5h.jpg","src":"media/mwwk20do22j5h.jpg"},{"id":"mwwk6u8rhfzzx","ev":"mwudukv2c7zbs","order":30,"ratio":"","tag":"","name":"cv-8.jpg","type":"image","nat":1.7777777777777777,"gx":16,"gy":39,"span":31,"fp":"cv-8.jpg|1097668","th":"media/th/mwwk6u8rhfzzx.jpg","src":"media/mwwk6u8rhfzzx.jpg"},{"id":"mwwk7395acwys","ev":"mwudukv2c7zbs","order":31,"ratio":"","tag":"","name":"cv-3.jpg","type":"image","nat":1.7777777777777777,"gx":0,"gy":48,"span":15,"fp":"cv-3.jpg|1173579","th":"media/th/mwwk7395acwys.jpg","src":"media/mwwk7395acwys.jpg"},{"id":"mwwk78fvonoao","ev":"mwudukv2c7zbs","order":32,"ratio":"","tag":"","name":"cv-2.jpg","type":"image","nat":1.7777777777777777,"gx":0,"gy":39,"span":15,"fp":"cv-2.jpg|1235556","th":"media/th/mwwk78fvonoao.jpg","src":"media/mwwk78fvonoao.jpg"},{"id":"mwxh0gfjhhyol","ev":"mwub7mqjmugln","order":36,"ratio":"","tag":"","name":"cv-27.jpg","type":"image","nat":1.5003663003663004,"gx":20,"gy":31,"span":28,"fp":"cv-27.jpg|3807281","th":"media/th/mwxh0gfjhhyol.jpg","src":"media/mwxh0gfjhhyol.jpg"},{"id":"mwxh0p9k9058d","ev":"mwub7mqjmugln","order":37,"ratio":"9/16","tag":"","name":"cv-22.jpg","type":"image","nat":0.66650390625,"gx":0,"gy":31,"span":20,"fp":"cv-22.jpg|1869911","th":"media/th/mwxh0p9k9058d.jpg","src":"media/mwxh0p9k9058d.jpg"},{"id":"mwxh218yfnku7","ev":"mwub7mqjmugln","order":38,"ratio":"16/9","tag":"","name":"cv-20.jpg","type":"image","nat":1.5003663003663004,"gx":20,"gy":50,"span":28,"fp":"cv-20.jpg|2256707","th":"media/th/mwxh218yfnku7.jpg","src":"media/mwxh218yfnku7.jpg"},{"id":"mwxh7d68jdn2y","ev":"mwub7mqjmugln","order":39,"ratio":"","tag":"","name":"cv-33.jpg","type":"image","nat":0.66650390625,"gx":28,"gy":0,"span":20,"fp":"cv-33.jpg|2252241","th":"media/th/mwxh7d68jdn2y.jpg","src":"media/mwxh7d68jdn2y.jpg"},{"id":"mwxhbc8yi7jpz","ev":"mwub7mqjmugln","order":41,"ratio":"","tag":"","name":"cv-19.jpg","type":"image","nat":1.5003663003663004,"gx":14,"gy":0,"span":14,"fp":"cv-19.jpg|2241870","th":"media/th/mwxhbc8yi7jpz.jpg","src":"media/mwxhbc8yi7jpz.jpg"},{"id":"mwxhc0mmbr8n9","ev":"mwub7mqjmugln","order":42,"ratio":"","tag":"","name":"cv-36.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":11,"span":28,"fp":"cv-36.jpg|1561156","th":"media/th/mwxhc0mmbr8n9.jpg","src":"media/mwxhc0mmbr8n9.jpg"},{"id":"mwxhg68yo07g4","ev":"mwub7mqjmugln","order":43,"ratio":"","tag":"","name":"cv-21.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":0,"span":14,"fp":"cv-21.jpg|3162409","th":"media/th/mwxhg68yo07g4.jpg","src":"media/mwxhg68yo07g4.jpg"},{"id":"mwxhmkxsbc838","ev":"mwub7mqjmugln","order":44,"ratio":"","tag":"","name":"cv-23.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":67,"fp":"cv-23.jpg|1810180","th":"media/th/mwxhmkxsbc838.jpg","src":"media/mwxhmkxsbc838.jpg"},{"id":"mwxhmkzubbqs2","ev":"mwub7mqjmugln","order":45,"ratio":"","tag":"","name":"cv-29.jpg","type":"image","nat":1.5003663003663004,"gx":16,"gy":67,"fp":"cv-29.jpg|2312962","th":"media/th/mwxhmkzubbqs2.jpg","src":"media/mwxhmkzubbqs2.jpg"},{"id":"mwxhml14zeb6j","ev":"mwub7mqjmugln","order":46,"ratio":"","tag":"","name":"cv-30.jpg","type":"image","nat":1.5003663003663004,"gx":32,"gy":67,"fp":"cv-30.jpg|1838338","th":"media/th/mwxhml14zeb6j.jpg","src":"media/mwxhml14zeb6j.jpg"},{"id":"mwxhn99sxv50m","ev":"mwub7mqjmugln","order":47,"ratio":"","tag":"","name":"team_2.JPG","type":"image","nat":1.5,"gx":0,"gy":78,"span":32,"fp":"team_2.JPG|5146719","th":"media/th/mwxhn99sxv50m.jpg","src":"media/mwxhn99sxv50m.jpg"},{"id":"mwxhnket814kp","ev":"mwub7mqjmugln","order":48,"ratio":"","tag":"","name":"cv-32.jpg","type":"image","nat":1.5003663003663004,"gx":32,"gy":78,"fp":"cv-32.jpg|3239117","th":"media/th/mwxhnket814kp.jpg","src":"media/mwxhnket814kp.jpg"},{"id":"mwxhohlxg6xui","ev":"mwub7mqjmugln","order":49,"ratio":"","tag":"","name":"cv-26.jpg","type":"image","nat":1.5003663003663004,"gx":32,"gy":89,"fp":"cv-26.jpg|2363979","th":"media/th/mwxhohlxg6xui.jpg","src":"media/mwxhohlxg6xui.jpg"},{"id":"mwxhpbr3w4l75","ev":"mwub7mqjmugln","order":50,"ratio":"","tag":"","name":"IMG_RESTE_(1278).JPG","type":"image","nat":1.5,"gx":16,"gy":100,"span":32,"fp":"IMG_RESTE_(1278).JPG|1861795","th":"media/th/mwxhpbr3w4l75.jpg","src":"media/mwxhpbr3w4l75.jpg"},{"id":"mwxhr3veuhjkh","ev":"mwub7mqjmugln","order":52,"ratio":"","tag":"","name":"cv-24.jpg","type":"image","nat":1.4991150442477876,"gx":0,"gy":100,"fp":"cv-24.jpg|417750","th":"media/th/mwxhr3veuhjkh.jpg","src":"media/mwxhr3veuhjkh.jpg"},{"id":"mwxhs6wc0sapd","ev":"mwub7mqjmugln","order":53,"ratio":"","tag":"","name":"cv-26.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":122,"span":48,"fp":"cv-26.jpg|2363979","th":"media/th/mwxhs6wc0sapd.jpg","src":"media/mwxhs6wc0sapd.jpg"},{"id":"mwxhsm6lmfdfc","ev":"mwub7mqjmugln","order":54,"ratio":"","tag":"","name":"cv-34.jpg","type":"image","nat":1.6058673469387754,"gx":0,"gy":111,"fp":"cv-34.jpg|236119","th":"media/th/mwxhsm6lmfdfc.jpg","src":"media/mwxhsm6lmfdfc.jpg"},{"id":"mwxhstuckai4o","ev":"mwub7mqjmugln","order":55,"ratio":"","tag":"","name":"cv-18.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":172,"fp":"cv-18.jpg|2727939","span":48,"th":"media/th/mwxhstuckai4o.jpg","src":"media/mwxhstuckai4o.jpg"},{"id":"mwxhusrq5qv1p","ev":"mwub7mqjmugln","order":56,"ratio":"","tag":"","name":"cv-35.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":155,"span":24,"fp":"cv-35.jpg|2472420","th":"media/th/mwxhusrq5qv1p.jpg","src":"media/mwxhusrq5qv1p.jpg"},{"id":"mwxhusuitdvhn","ev":"mwub7mqjmugln","order":57,"ratio":"","tag":"","name":"cv-37.jpg","type":"image","nat":1.5003663003663004,"gx":24,"gy":155,"span":24,"fp":"cv-37.jpg|3040922","th":"media/th/mwxhusuitdvhn.jpg","src":"media/mwxhusuitdvhn.jpg"},{"id":"mwy02qigshctr","ev":"mwudv5gopyoq2","order":59,"ratio":"","tag":"","name":"cv-6.jpg","type":"image","nat":0.66650390625,"gx":0,"gy":0,"span":23,"fp":"cv-6.jpg|1808839","th":"media/th/mwy02qigshctr.jpg","src":"media/mwy02qigshctr.jpg"},{"id":"mwy02qmkxj11a","ev":"mwudv5gopyoq2","order":62,"ratio":"","tag":"","name":"cv-2.jpg","type":"image","nat":0.66650390625,"gx":25,"gy":35,"span":23,"fp":"cv-2.jpg|1205185","th":"media/th/mwy02qmkxj11a.jpg","src":"media/mwy02qmkxj11a.jpg"},{"id":"mwy02qnpr646d","ev":"mwudv5gopyoq2","order":63,"ratio":"","tag":"","name":"cv-5.jpg","type":"image","nat":1.499267935578331,"gx":23,"gy":18,"span":25,"fp":"cv-5.jpg|2518112","th":"media/th/mwy02qnpr646d.jpg","src":"media/mwy02qnpr646d.jpg"},{"id":"mwy02qq6hl4fs","ev":"mwudv5gopyoq2","order":65,"ratio":"","tag":"","name":"cv-7.jpg","type":"image","nat":1.5003663003663004,"gx":23,"gy":0,"span":25,"fp":"cv-7.jpg|1801658","th":"media/th/mwy02qq6hl4fs.jpg","src":"media/mwy02qq6hl4fs.jpg"},{"id":"mwy02qra70u0o","ev":"mwudv5gopyoq2","order":66,"ratio":"","tag":"","name":"cv-9.jpg","type":"image","nat":1.5003663003663004,"gx":0,"gy":35,"span":25,"fp":"cv-9.jpg|1095243","th":"media/th/mwy02qra70u0o.jpg","src":"media/mwy02qra70u0o.jpg"},{"id":"mwy08yy2o3mow","ev":"mwudv5gopyoq2","order":67,"ratio":"","tag":"","name":"cv.jpg","type":"image","nat":0.66650390625,"gx":0,"gy":52,"span":25,"fp":"cv.jpg|2082197","th":"media/th/mwy08yy2o3mow.jpg","src":"media/mwy08yy2o3mow.jpg"},{"id":"mwy0a0qdomtuk","ev":"mwudv5gopyoq2","order":68,"ratio":"","tag":"","name":"cv-3.jpg","type":"image","nat":0.5625,"gx":25,"gy":70,"span":23,"fp":"cv-3.jpg|1680765","th":"media/th/mwy0a0qdomtuk.jpg","src":"media/mwy0a0qdomtuk.jpg"},{"id":"mwy0a0rb9433y","ev":"mwudv5gopyoq2","order":69,"ratio":"","tag":"","name":"cv-4.jpg","type":"image","nat":0.66650390625,"gx":0,"gy":90,"span":25,"fp":"cv-4.jpg|1833830","th":"media/th/mwy0a0rb9433y.jpg","src":"media/mwy0a0rb9433y.jpg"},{"id":"mxbpcyme5064w","type":"show","ev":"mx0vn5i1d3g16","order":70,"ratio":"16/9","scale":"2","sec":4,"tr":"fade","fit":"cover","gx":0,"gy":0,"fp":"mxbpcyme5064w|mxbpcyme5064w"},{"id":"mxbpd1ehn0mpr","ev":"mx0vn5i1d3g16","order":71,"ratio":"","tag":"","name":"arracher femme tete affihe.jpg","fp":"arracher femme tete affihe.jpg|2036084","sl":"mxbpcyme5064w","type":"image","nat":1.6,"src":"media/mxbpd1ehn0mpr.jpg"},{"id":"mxbpd1f9srtf6","ev":"mx0vn5i1d3g16","order":72,"ratio":"","tag":"","name":"arraher_arbresle.jpg","fp":"arraher_arbresle.jpg|2427644","sl":"mxbpcyme5064w","type":"image","nat":0.6669921875,"src":"media/mxbpd1f9srtf6.jpg"},{"id":"mxbpd1g6y5vbh","ev":"mx0vn5i1d3g16","order":73,"ratio":"","tag":"","name":"arraher_femme_cloe.jpg","fp":"arraher_femme_cloe.jpg|2240436","sl":"mxbpcyme5064w","type":"image","nat":0.66650390625,"src":"media/mxbpd1g6y5vbh.jpg"},{"id":"mxbpd1gyqox0n","ev":"mx0vn5i1d3g16","order":74,"ratio":"","tag":"","name":"arraher_femme_cops_cloe.jpg","fp":"arraher_femme_cops_cloe.jpg|3533452","sl":"mxbpcyme5064w","type":"image","nat":0.66650390625,"src":"media/mxbpd1gyqox0n.jpg"},{"id":"mxbpd1hylfdmr","ev":"mx0vn5i1d3g16","order":75,"ratio":"","tag":"","name":"cloe_coach-2.jpg","fp":"cloe_coach-2.jpg|1489875","sl":"mxbpcyme5064w","type":"image","nat":1.7777777777777777,"src":"media/mxbpd1hylfdmr.jpg"},{"id":"mxbpd1ijdk7op","ev":"mx0vn5i1d3g16","order":76,"ratio":"","tag":"","name":"coach arberase.jpg","fp":"coach arberase.jpg|1500798","sl":"mxbpcyme5064w","type":"image","nat":1.5003663003663004,"src":"media/mxbpd1ijdk7op.jpg"},{"id":"mxbpmha63a2v6","type":"marq","ev":"home","order":77,"mh":280,"msp":45,"gx":0,"gy":0,"fp":"mxbpmha63a2v6|mxbpmha63a2v6"}]};</script><script>
 (function(){
   const $=s=>document.querySelector(s);
   const grid=$('#grid'), body=document.body;
@@ -392,6 +421,14 @@ body.edit.gmobon #mobhint{display:block}
   const gmob=()=>S.layout==='grid'&&!isVrac()&&narrow();
   const lay=()=>{ const L=isVrac()&&S.layout==='grid'?'cols':S.layout; return L==='grid'&&narrow()?'rows':L; };
   const NOTMEDIA=['text','blank','show','marq'];
+  // zoom de mise en page (éditeur seulement) : la grille est réduite comme si l'écran était plus large
+  const Zf=()=>S.edit&&!isVrac()?Math.max(.25,Math.min(1,+S.zoom||1)):1;
+  function fixZh(){ const Z=Zf(); if(Z<1) grid.style.setProperty('--zh',(grid.offsetHeight*(1-Z))+'px'); else grid.style.removeProperty('--zh'); }
+  function applyZoom(){
+    const Z=Zf(), pc=Math.round(Math.max(.25,Math.min(1,+S.zoom||1))*100);
+    body.classList.toggle('zoomed',Z<1); document.documentElement.style.setProperty('--z',Z);
+    $('#zoom').value=pc; $('#zv').textContent=pc+' %'; fixZh();
+  }
 
   // ---------- photos de tout le site, sans doublons ----------
   const fp=p=>p.fp||((p.name||p.id)+'|'+(p.blob?p.blob.size:(p.src||p.id)));
@@ -498,7 +535,7 @@ body.edit.gmobon #mobhint{display:block}
     $('#colsr').style.display=S.layout==='cols'?'':'none';
     $('#gfr').style.display=S.layout==='grid'?'':'none'; $('#gfine').value=S.gi; $('#gfl').textContent='Finesse de la grille ('+NS[S.gi]+' colonnes)';
     $('#title').contentEditable=$('#sub').contentEditable=S.edit;
-    layoutGrid();
+    applyZoom(); layoutGrid();
   }
   function renderHead(){
     const ev=curEv(), t=$('#title'), s=$('#sub');
@@ -524,7 +561,7 @@ body.edit.gmobon #mobhint{display:block}
   function render(){
     photos.sort((a,b)=>a.order-b.order);
     applyTheme(); renderToc(); renderHead(); renderCards();
-    const vr=isVrac(); body.classList.toggle('vrac',vr); gridCls();
+    const vr=isVrac(); body.classList.toggle('vrac',vr); gridCls(); applyZoom();
     const items=vr?vracList():photos.filter(p=>p.ev===page&&!p.sl);
     const tags=vr?[]:[...new Set(items.map(p=>p.tag).filter(Boolean))];
     if(S.filter&&!tags.includes(S.filter)) S.filter='';
@@ -553,7 +590,7 @@ body.edit.gmobon #mobhint{display:block}
       em.hidden=real||(home&&S.events.length>0);
       if(!em.hidden){ em.className='soon'; em.innerHTML='<b>Cela arrive prochainement</b><span>Revenez bientôt pour découvrir la suite.</span>'; }
     }
-    layoutGrid();
+    layoutGrid(); updDel();
   }
 
   // Grille libre : la grille interne a 48 colonnes fines et des lignes de la même hauteur (cases carrées).
@@ -562,7 +599,8 @@ body.edit.gmobon #mobhint{display:block}
   let cs=24;
   const rectsFree=(r,x,y,w,h)=>x+w<=r.x||r.x+r.w<=x||y+h<=r.y||r.y+r.h<=y;
   const canPlace=(id,x,y,w,h)=>x>=0&&y>=0&&x+w<=48&&Object.keys(cells).every(k=>k===id||rectsFree(cells[k],x,y,w,h));
-  function layoutGrid(){
+  function layoutGrid(){ layoutGrid0(); fixZh(); }
+  function layoutGrid0(){
     const tiles=[...grid.querySelectorAll('.ph')];
     if(lay()!=='grid'){
       tiles.forEach(d=>{ d.style.gridColumn=''; d.style.gridRow=''; d.style.order=''; d.style.alignSelf=''; d.style.aspectRatio=''; d.classList.remove('wide'); });
@@ -586,7 +624,7 @@ body.edit.gmobon #mobhint{display:block}
       d.style.alignSelf=''; d.style.aspectRatio='';   // on mesure la hauteur naturelle avant de l'ajuster aux lignes de la grille
       return {d,p,span,full};
     });
-    const hs=info.map(o=>o.d.getBoundingClientRect().height);
+    const hs=info.map(o=>o.d.getBoundingClientRect().height/Zf());
     const placed=[]; cells={};
     const free=(x,y,w,h)=>placed.every(r=>rectsFree(r,x,y,w,h));
     const todo=[];
@@ -617,7 +655,7 @@ body.edit.gmobon #mobhint{display:block}
   let wasNarrow=narrow();
   window.addEventListener('resize',()=>{ if(narrow()!==wasNarrow){ wasNarrow=narrow(); applyS(); render(); } });
   let lastW=0;
-  try{ new ResizeObserver(()=>{ if(grid.clientWidth!==lastW){ lastW=grid.clientWidth; layoutGrid(); } }).observe(grid); }catch(e){}
+  try{ new ResizeObserver(()=>{ if(grid.clientWidth!==lastW){ lastW=grid.clientWidth; layoutGrid(); } else fixZh(); }).observe(grid); }catch(e){}
   try{ document.fonts.ready.then(layoutGrid); }catch(e){}
 
   function mediaTile(p){
@@ -668,6 +706,7 @@ body.edit.gmobon #mobhint{display:block}
     c.innerHTML='<button data-a="up" title="Monter">↑</button><button data-a="down" title="Descendre">↓</button><button data-a="left" title="Décaler à gauche">←</button><button data-a="right" title="Décaler à droite">→</button>'+
       '<button data-a="sadd" title="Ajouter des photos au diaporama">+ Photos</button>'+
       sel('tr','Transition',[['fade','Fondu'],['slide','Glissement'],['zoom','Zoom']],tr)+
+      sel('auto','Défilement du diaporama (dans l\'aperçu et le site)',[['','Défilement auto'],['off','Manuel (flèches)']],p.auto||'')+
       sel('sec','Durée par photo',[[2,'2 s'],[3,'3 s'],[4,'4 s'],[5,'5 s'],[8,'8 s'],[12,'12 s']],sec)+
       sel('fit','Cadrage',[['cover','Remplir'],['contain','Image entière']],p.fit||'cover')+
       '<select data-a="ratio" title="Format">'+RATIOS.slice(1).map(x=>'<option value="'+x[0]+'"'+((p.ratio||'16/9')===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>'+
@@ -676,19 +715,22 @@ body.edit.gmobon #mobhint{display:block}
     if(p.scale!=='full'){ const z=document.createElement('span'); z.className='rz'; z.title='Glisser pour redimensionner'; d.appendChild(z); }
     if(!kids.length){ sl.innerHTML='<div class="bad">Diaporama vide : utilise « + Photos » pour en ajouter.</div>'; return d; }
 
+    const autoOn=!S.edit&&p.auto!=='off';   // dans l'éditeur le diaporama reste fixe ; en mode manuel il n'avance qu'avec les flèches
     let idx=0, busy=false, hov=false, stopped=false, anim=null;
     const mk=i=>{ const im=document.createElement('img'); im.draggable=false; im.alt=''; im.src=url(kids[i]); return im; };
-    let curEl=mk(0); sl.appendChild(curEl);
+    const keep={};
+    const pre=i=>{ if(kids.length<2) return; i=(i+kids.length)%kids.length; if(keep[i]) return; const im=new Image(); im.src=url(kids[i]); keep[i]=im; if(im.decode) im.decode().catch(()=>{}); };
+    let curEl=mk(0); sl.appendChild(curEl); pre(1);
     const mkb=(cls,a,txt,title)=>{ const b=document.createElement('button'); b.className=cls; b.dataset.a=a; b.title=title; b.textContent=txt; return b; };
     const cnt=document.createElement('span'); cnt.className='cnt';
     const bar=document.createElement('div'); bar.className='pbar';
     const pbtn=mkb('sx','spause','⏸','Pause / lecture');
-    if(kids.length>1){ d.appendChild(mkb('sa l','sprev','‹','Précédente')); d.appendChild(mkb('sa r','snext','›','Suivante')); d.appendChild(pbtn); d.appendChild(bar); }
+    if(kids.length>1){ d.appendChild(mkb('sa l','sprev','‹','Précédente')); d.appendChild(mkb('sa r','snext','›','Suivante')); if(autoOn){ d.appendChild(pbtn); d.appendChild(bar); } }
     d.appendChild(cnt);
     const upd=()=>{ cnt.textContent=(idx+1)+' / '+kids.length; d.querySelectorAll('.th').forEach(t=>t.classList.toggle('now',+t.dataset.i===idx)); };
     function startBar(){
       if(anim){ anim.onfinish=null; anim.cancel(); anim=null; }
-      if(kids.length<2||!bar.animate) return;
+      if(kids.length<2||!bar.animate||!autoOn) return;
       anim=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:sec*1000,fill:'forwards'});
       if(hov||stopped) anim.pause();
       anim.onfinish=()=>{ if(d.isConnected) go(idx+1,1); };
@@ -696,7 +738,7 @@ body.edit.gmobon #mobhint{display:block}
     function go(ni,dir){
       if(kids.length<2) return;
       ni=(ni+kids.length)%kids.length;
-      if(busy||ni===idx) return;
+      if(busy||ni===idx){ startBar(); return; }   // jamais de blocage : le minuteur repart toujours
       busy=true; idx=ni; upd();
       const nw=mk(ni), old=curEl;
       const run=()=>{
@@ -710,12 +752,12 @@ body.edit.gmobon #mobhint{display:block}
         setTimeout(()=>{ old.remove(); busy=false; },D+30);
       };
       startBar();
-      (nw.decode?nw.decode():Promise.resolve()).then(run,run);
+      // on n'attend jamais plus de 1,2 s le décodage de l'image (page lourde, défilants en marche) ; la suivante est préchargée
+      Promise.race([nw.decode?nw.decode():Promise.resolve(),new Promise(r=>setTimeout(r,1200))]).then(run,run);
+      pre(ni+1);
     }
     d._go=n=>go(idx+n,n); d._goto=i=>go(i,i>idx?1:-1); d._idx=()=>idx;
     d._pause=()=>{ stopped=!stopped; pbtn.textContent=stopped?'▶':'⏸'; if(anim){ if(stopped||hov) anim.pause(); else anim.play(); } };
-    d.addEventListener('mouseenter',()=>{ hov=true; if(anim) anim.pause(); });
-    d.addEventListener('mouseleave',()=>{ hov=false; if(anim&&!stopped) anim.play(); });
     let sx=null;
     sl.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
     sl.addEventListener('touchend',e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>40) go(idx+(dx<0?1:-1),dx<0?1:-1); },{passive:true});
@@ -733,7 +775,7 @@ body.edit.gmobon #mobhint{display:block}
     return d;
   }
   function showClick(e,d,p,a){
-    if(['tr','sec','fit','ratio','scale','w'].includes(a)) return true;
+    if(['tr','sec','fit','ratio','scale','w','auto'].includes(a)) return true;
     if(a==='sprev'){ if(d._go) d._go(-1); return true; }
     if(a==='snext'){ if(d._go) d._go(1); return true; }
     if(a==='spause'){ if(d._pause) d._pause(); return true; }
@@ -807,7 +849,7 @@ body.edit.gmobon #mobhint{display:block}
       const r=document.createElement('div'); r.className='mrow'; r.dataset.k=k;
       const lab='<span class="mlab">'+MQ[k][0]+' · '+lists[k].length+' photo'+(lists[k].length>1?'s':'')+'</span>';
       if(!lists[k].length){ r.classList.add('none'); r.innerHTML=lab+'Aucune photo dans ce défilant. Choisis « Défilant : '+MQ[k][0].toLowerCase()+' » sur une photo, ou dans la barre avant d\'ajouter tes photos.'; }
-      else { r.innerHTML=lab+'<div class="mtr"></div>'; r.onmouseenter=()=>{ if(r._a) r._a.pause(); }; r.onmouseleave=()=>{ if(r._a) r._a.play(); }; }
+      else { r.innerHTML=lab+'<div class="mtr"></div>'; }
       d.appendChild(r);
     });
     return d;
@@ -830,7 +872,6 @@ body.edit.gmobon #mobhint{display:block}
       // bande courte : elle sort à gauche puis revient par la droite, le saut se fait hors de l'écran
       const fr=loop?[X(0),X(-W)]:[Object.assign(X(0),{offset:0}),Object.assign(X(-W),{offset:W/(C+W)}),Object.assign(X(C),{offset:W/(C+W)}),Object.assign(X(0),{offset:1})];
       r._a=tr.animate(fr,{duration:(loop?W:C+W)/sp*1000,iterations:Infinity,direction:ri===1?'reverse':'normal'});
-      if(r.matches(':hover')) r._a.pause();
     });
   }
   let mqT; window.addEventListener('resize',()=>{ clearTimeout(mqT); mqT=setTimeout(()=>grid.querySelectorAll('.ph.marq').forEach(startMarq),200); });
@@ -868,6 +909,33 @@ body.edit.gmobon #mobhint{display:block}
     const el=grid.querySelector('[data-id="'+p.id+'"]'); if(el) el.scrollIntoView({block:'center'});
     pendingSl=p.id; $('#file').click();
   };
+  // ---------- supprimer toutes les photos de la page ----------
+  const pageMedia=()=>photos.filter(p=>p.ev===page&&(p.type==='image'||p.type==='video'));
+  function updDel(){
+    const b=$('#delall'); if(!b) return; const n=isVrac()?0:pageMedia().length;
+    b.textContent=n?'Supprimer toutes les photos ('+n+')':'Supprimer toutes les photos'; b.disabled=!n;
+  }
+  $('#delall').onclick=()=>{
+    if(isVrac()) return;
+    const ms=pageMedia(), n=ms.length; if(!n) return;
+    const ev=curEv(), nom=ev?'« '+(ev.name||'Sans titre')+' »':"l'Accueil";
+    if(!confirm('Supprimer '+(n>1?'les '+n+' photos/vidéos':'la photo/vidéo')+' de '+nom+' (y compris '+(n>1?'celles':'celle')+' des diaporamas) ?\n\nLes textes, espaces vides, diaporamas et défilants restent en place. Cette action est définitive.')) return;
+    const ids=new Set(ms.map(p=>p.id)); ms.forEach(drop); photos=photos.filter(p=>!ids.has(p.id));
+    S.filter=''; render();
+  };
+
+  // ---------- zoom de la page ----------
+  function setZoom(v){
+    v=Math.max(25,Math.min(100,Math.round(v/5)*5));
+    const Zo=Zf(), vh=innerHeight/2, yl=(vh-grid.getBoundingClientRect().top)/Zo;   // point au centre de l'écran, en unités de mise en page
+    S.zoom=v/100; saveS(); applyZoom(); layoutGrid();
+    scrollTo(0,grid.getBoundingClientRect().top+scrollY+yl*Zf()-vh);
+  }
+  $('#zoom').oninput=e=>setZoom(+e.target.value);
+  $('#zout').onclick=()=>setZoom((+S.zoom||1)*100-10);
+  $('#zin').onclick=()=>setZoom((+S.zoom||1)*100+10);
+  $('#zv').onclick=()=>setZoom(100);
+
   const saveText=t=>{ const p=find(t.closest('.ph').dataset.id); if(p){ p.text=t.innerText.replace(/\n$/,''); return p; } };
   grid.addEventListener('input',e=>{
     const t=e.target.closest&&e.target.closest('.t'); if(!t) return;
@@ -1021,14 +1089,14 @@ body.edit.gmobon #mobhint{display:block}
     const h=e.target.closest&&e.target.closest('.rz'); if(!h||!S.edit||lay()!=='grid') return;
     e.preventDefault();
     const d=h.closest('.ph'), p=find(d.dataset.id), g=S.gap, u=gU();
-    const x0=e.clientX, w0=d.getBoundingClientRect().width, step=Math.min(u,2);
+    const Z=Zf(), x0=e.clientX, w0=d.getBoundingClientRect().width/Z, step=Math.min(u,2);
     resizing=true; d.draggable=false; h.setPointerCapture(e.pointerId);
     grid.style.minHeight=grid.offsetHeight+'px';   // la page ne se raccourcit pas pendant qu'on tire : plus de saut de défilement
     const rowsOf=sp=>Math.max(1,Math.ceil(((sp*cs-g)/ratioOf(p)+g)/cs));
     const mv=ev=>{
       const c=cells[p.id]; if(!c) return;
       const cur=p.span||16;
-      const raw=((w0+ev.clientX-x0+g)/cs);
+      const raw=((w0+(ev.clientX-x0)/Z+g)/cs);
       let want=Math.max(step,Math.min(48,Math.round(raw/step)*step));
       // aimantation : le bord droit ou le bas de la case se cale sur celui d'un voisin (ou sur le bord de la page)
       const ex=new Set([48]), ey=new Set();
@@ -1084,7 +1152,7 @@ body.edit.gmobon #mobhint{display:block}
   function candidate(e){
     const c=cells[dragId]; if(!c) return null;
     const gr=grid.getBoundingClientRect(), u=gU(), g=S.gap;
-    const fx=(e.clientX-grab.x-g/2-gr.left)/cs, fy=(e.clientY-grab.y-g/2-gr.top)/cs;
+    const Z=Zf(), fx=((e.clientX-grab.x-gr.left)/Z-g/2)/cs, fy=((e.clientY-grab.y-gr.top)/Z-g/2)/cs;
     const x=c.w>=48?0:Math.max(0,Math.min(48-c.w,Math.round(fx/u)*u));
     const y=Math.max(0,Math.round(fy/u)*u);
     return {x,y,w:c.w,h:c.h,ok:canPlace(dragId,x,y,c.w,c.h)};
@@ -1134,17 +1202,17 @@ body.edit.gmobon #mobhint{display:block}
 
   // ---------- actions par élément ----------
   grid.addEventListener('change',e=>{
-    const a=e.target.dataset.a; if(!['ratio','style','font','scale','tr','sec','fit','mq','mh','msp'].includes(a)) return;
+    const a=e.target.dataset.a; if(!['ratio','style','font','scale','tr','sec','fit','mq','mh','msp','auto'].includes(a)) return;
     const p=find(e.target.closest('.ph').dataset.id);
     if(a==='mq'||a==='mh'||a==='msp'){ const v=e.target.value; if(a==='mq'){ if(v) p.mq=v; else delete p.mq; } else p[a]=+v; put(p); render(); return; }
-    if(a==='ratio') p.ratio=e.target.value; else if(a==='font') p.font=e.target.value; else if(a==='scale') p.scale=e.target.value; else if(a==='tr') p.tr=e.target.value; else if(a==='sec') p.sec=+e.target.value; else if(a==='fit') p.fit=e.target.value; else p.style=e.target.value;
+    if(a==='ratio') p.ratio=e.target.value; else if(a==='font') p.font=e.target.value; else if(a==='scale') p.scale=e.target.value; else if(a==='tr') p.tr=e.target.value; else if(a==='sec') p.sec=+e.target.value; else if(a==='fit') p.fit=e.target.value; else if(a==='auto'){ if(e.target.value) p.auto=e.target.value; else delete p.auto; } else p.style=e.target.value;
     put(p); render();
   });
   grid.addEventListener('click',e=>{
     const d=e.target.closest('.ph'); if(!d) return;
     const p=find(d.dataset.id), a=e.target.dataset.a;
     if(e.target.closest('.rz')||Date.now()<noClick) return;
-    if(a==='ratio'||a==='style'||a==='font'||a==='scale'||a==='tr'||a==='sec'||a==='fit'||a==='mq'||a==='mh'||a==='msp') return;
+    if(a==='ratio'||a==='style'||a==='font'||a==='scale'||a==='tr'||a==='sec'||a==='fit'||a==='mq'||a==='mh'||a==='msp'||a==='auto') return;
     if(p.type==='show'&&showClick(e,d,p,a)) return;
     if(p.type==='marq'&&!a){ const mi=e.target.closest('.mi'); if(mi&&d._lists){ const L=d._lists[mi.dataset.k]; lb(+mi.dataset.i,L); } return; }
     if(a==='up'||a==='down'||a==='left'||a==='right'){
